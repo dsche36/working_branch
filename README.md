@@ -4,4 +4,12 @@
 Welcome to JavaScript Programming! 
 For specific task instructions and requirements for this assessment, please refer to the course page.
  
+Student ID: 010297408
 
+Angular CLI: 20.3.0
+Node: 22.16.0
+Package Manager: npm 10.9.2
+OS: win32 x64
+
+Quick start commandas: npm install -g @angular/cli 
+                       ng new world-map --routing --style=scss
