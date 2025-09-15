@@ -21,13 +21,24 @@ export class WorldBankService {
   constructor(private http: HttpClient) {}
 
   // Accepts a two-letter ISO code and returns the 6 properties
-  getCountryByIso2(iso2: string): Observable<CountryInfo | null> {
+  getCountryByIso2(iso2: string): Observable<CountryInfo> {
     const url = `${this.base}/country/${iso2}?format=json`;
 
     return this.http.get<any[]>(url).pipe(
       map(resp => {
         const data = resp?.[1]?.[0];
-        if (!data) return null;
+        if (!data) {
+          console.warn('No data returned for ISO2:', iso2);
+          return {
+            name: 'Unknown',
+            capital: 'N/A',
+            region: 'N/A',
+            incomeLevel: 'N/A',
+            iso2Code: iso2.toUpperCase(),
+            lendingType: 'N/A'
+          };
+        }
+
         return {
           name: data.name,
           capital: data.capitalCity,
@@ -35,7 +46,7 @@ export class WorldBankService {
           incomeLevel: data.incomeLevel?.value,
           iso2Code: data.iso2Code,
           lendingType: data.lendingType?.value
-        } as CountryInfo;
+        };
       })
     );
   }

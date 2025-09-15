@@ -1,0 +1,20 @@
+<div class="container">
+  <div class="left">
+    <object type="image/svg+xml" data="assets/svg/world.svg" id="worldMap"></object>
+  </div>
+
+  <div class="right">
+    <h2>Country info</h2>
+    <div *ngIf="countryInfo; else none">
+      <p><strong>Name:</strong> {{ countryInfo.name }}</p>
+      <p><strong>Capital:</strong> {{ countryInfo.capital }}</p>
+      <p><strong>Region:</strong> {{ countryInfo.region }}</p>
+      <p><strong>Income level:</strong> {{ countryInfo.incomeLevel }}</p>
+      <p><strong>ISO2:</strong> {{ countryInfo.iso2Code }}</p>
+      <p><strong>Lending type:</strong> {{ countryInfo.lendingType }}</p>
+    </div>
+    <ng-template #none>
+      <p>No country selected.</p>
+    </ng-template>
+  </div>
+</div>
